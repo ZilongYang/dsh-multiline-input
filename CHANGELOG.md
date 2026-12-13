@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.4 — 2026-12-13
+
+把 DSH 兼容范围统一放宽到「**小于 1.0**」（**无功能代码变更**，仅改版本声明并同步文档）：
+
+- **安装门禁**：`engines.dsh` 与 `dsh.compatibility.dsh` 的上界由 `<0.4.0-0` 放宽到 `<1.0.0-0`，下界保持 `>=0.2.1-rc.5`（即 `>=0.2.1-rc.5 <1.0.0-0`）。含义是 **DSH 0.x 全程都允许安装与运行**，不再因为 DSH 每发一个 minor（0.4、0.5 …）就被判不兼容；**1.0.0 起才重新收紧**。
+- **为什么能这样写**：DSH 的装前门禁 `evaluatePluginCompatibility()` 对 `engines.dsh` 调 `semver.satisfies(runtime, range, { includePrerelease: true })`。在 `includePrerelease` 语义下 `<1.0.0-0` 会接住 `0.9.x` 的预发布（如 `0.9.0-rc.1`），同时排除 `1.0.0` 的所有预发布（如 `1.0.0-alpha.0`）与正式版 `1.0.0`。
+- **版本矩阵**：`dsh.compatibility.dshReleases` 保持原有条目，`0.3.0-rc.1` = `compatible`（已实测）；其它历史条目不动。
+- **0.3.0 移除 / 改名 API 自查**：`ctx.rewind`、rewind Remote、`sessionActivities`（改名 `sessionPanelActivities`）、`ctx.sessionProjections` 的 `checkpoint` / `restore` / `hydrate` / `cachedSnapshot`、`sessionProjectionCache.cachedPredecessorTitle`、`evaluateState` —— 全仓库无引用，无需迁移。
+- **文档**：README 兼容声明与已知限制同步为 `<1.0.0-0`（含 0.x 全程可装的解释）；ROADMAP 补 0.2.4 小节；新增 [发版清单](docs/RELEASE-CHECKLIST-0.2.4.md)。
+- 测试：`node --test` **40 条全绿**（本次无代码改动，用例数不变）。
+
 ## 0.2.3 — 2026-12-13
 
 面向 DSH **0.3.0-rc.1** 的兼容版（**无功能代码变更**，仅放宽版本声明并同步文档）：

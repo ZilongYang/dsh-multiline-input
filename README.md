@@ -2,7 +2,7 @@
 
 > 官网 / Website: <https://dsh.zlmix.com/multiline-input/>
 
-[npm](https://www.npmjs.com/package/dsh-multiline-input) · [GitHub](https://github.com/ZilongYang/dsh-multiline-input) · [Release v0.2.3](https://github.com/ZilongYang/dsh-multiline-input/releases/tag/v0.2.3) · [市场 PR #9938](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/9938)
+[npm](https://www.npmjs.com/package/dsh-multiline-input) · [GitHub](https://github.com/ZilongYang/dsh-multiline-input) · [Release v0.2.4](https://github.com/ZilongYang/dsh-multiline-input/releases/tag/v0.2.4) · [市场 PR #9938](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/9938)
 
 把 DeepSeek Harness 的对话输入框在**单行 / 多行**之间切换的 Web 客户端插件。
 
@@ -132,8 +132,9 @@ tab 实时跟随当前生效的组合；把绑定清空后只显示「多行输�
 
 ## 兼容性
 
-- `engines.dsh` 与 `dsh.compatibility.dsh` 均为 `>=0.2.1-rc.5 <0.4.0-0`（装前门禁；DSH 的判定只读 `engines.dsh`，带 `includePrerelease`，所以 0.2.2-rc.1 / rc.3、0.3.0-rc.1 这类预发布版本能过）。`dsh.compatibility.dshReleases` 逐版本标注 `0.2.1-rc.5`、`0.2.2-rc.1`、`0.2.2-rc.2`、`0.2.2-rc.3`、`0.3.0-rc.1` 为 compatible。
-- **0.3.0-rc.1 已验证**：已在本机 DSH 桌面版 **0.3.0-rc.1** 上实机验收通过（2026-12-13，标题生成、应用正常）；按 0.3.0 移除 / 改名的 API 清单（`ctx.rewind`、`sessionActivities`、`sessionProjections` 的 `checkpoint`/`restore`/`hydrate`/`cachedSnapshot`、`cachedPredecessorTitle`、`evaluateState`）逐条自查，插件未引用。0.2.2 在 0.2.2-rc.3 上按契约逐锚点核对（[核查记录](docs/COMPAT-2026-11-15-dsh-0.2.2-rc.3.md)），0.2.1 在 0.2.2-rc.1 上通过真机验收；0.2.1-rc.5 为最早基线（`sending` 相位不存在，走乐观回显兜底）。0.2.1-rc.3 及更早版本、0.4.0 及以上不在支持范围内。
+- `engines.dsh` 与 `dsh.compatibility.dsh` 均为 `>=0.2.1-rc.5 <1.0.0-0`（装前门禁；DSH 的判定只读 `engines.dsh`）。范围含义：**DSH 0.x 全程都允许安装与运行**——从 0.2.1-rc.5 起的任何 0.x（含 0.4、0.5 … 直到 0.9.x 的预发布）都不再因为 minor 升级被判不兼容；**1.0.0 起才重新收紧**。`dsh.compatibility.dshReleases` 逐版本标注 `0.2.1-rc.5`、`0.2.2-rc.1`、`0.2.2-rc.2`、`0.2.2-rc.3`、`0.3.0-rc.1` 为 compatible。
+- **为什么 `<1.0.0-0` 够用**：DSH 的 `evaluatePluginCompatibility()` 对 `engines.dsh` 调 `semver.satisfies(runtime, range, { includePrerelease: true })`。在 `includePrerelease` 语义下，`<1.0.0-0` 会接住 `0.9.x` 的预发布（如 `0.9.0-rc.1`），同时排除 `1.0.0` 的所有预发布（如 `1.0.0-alpha.0`）与正式版 `1.0.0`。
+- **0.3.0-rc.1 已验证**：已在本机 DSH 桌面版 **0.3.0-rc.1** 上实机验收通过（2026-12-13，标题生成、应用正常）；按 0.3.0 移除 / 改名的 API 清单（`ctx.rewind`、`sessionActivities`、`sessionProjections` 的 `checkpoint`/`restore`/`hydrate`/`cachedSnapshot`、`cachedPredecessorTitle`、`evaluateState`）逐条自查，插件未引用。0.2.2 在 0.2.2-rc.3 上按契约逐锚点核对（[核查记录](docs/COMPAT-2026-11-15-dsh-0.2.2-rc.3.md)），0.2.1 在 0.2.2-rc.1 上通过真机验收；0.2.1-rc.5 为最早基线（`sending` 相位不存在，走乐观回显兜底）。0.2.1-rc.3 及更早版本、1.0.0 及以上不在支持范围内。
 - 依赖 composer 的 `data-*` 锚点、`data-phase` 与菜单的 `data-trigger-menu` / `role="listbox"`，属 DSH 内部实现；升级 DSH 后需要回归（锚点缺失时插件只 warn，不会崩）。**其中 `contenteditable` 也是契约的一部分**：0.2.2 让编辑器在 `sending` 期间变成 `contenteditable="false"`，任何只按 `[contenteditable="true"]` 定位的样式都会在发送时失效。
 - tab 行的宽度与右对齐复用了 DSH 布局变量 `--dsh-composer-card-max-width` / `--dsh-composer-side-clearance`（都带兜底值），若 DSH 改了输入区宽度算法，tab 会与卡片右边缘错开几像素。
 - Web + Linux 没有默认快捷键（DSH 对 Web 可选组合有白名单限制），需在设置里自行指定。
@@ -183,7 +184,7 @@ dsh-multiline-input/
 - 0.2.1-rc.5 及更早没有 `sending` 相位，走乐观回显兜底：失败 / 被拒的消息也可能留在历史里；0.2.2+ 的 `sending` 路径只在 Host 接受后记录。
 - 带引用（quote）发送时，历史里记下的是 Markdown 块引用文本；`↑` 召回通过 `setDraft()` 写回纯文本，引用 chip 不会复原（DSH 的公开写入口只接受字符串）。
 - 多行高度依赖 `contenteditable` 与 `data-phase` 两个 DOM 事实；0.2.2 在 `sending` 期间把编辑器置为只读，选择器必须同时覆盖只读相位，否则发送时高度会塌陷（0.2.1 已修）。
-- 0.2.3 在 DSH **0.3.0-rc.1**（桌面版）通过子龙实机验收（2026-12-13）；0.2.2 在 0.2.2-rc.3 上通过真机验收，0.2.1 在 0.2.2-rc.1 上通过真机验收，0.2.0 的基线是 0.2.1-rc.5；0.2.1-rc.3 及更早版本不在支持范围。
+- 0.2.4 起兼容范围放宽到 `>=0.2.1-rc.5 <1.0.0-0`：DSH 0.x 全程可装可跑，不再有「minor 一升级、市场索引还没跟上」的兼容性窗口，1.0.0 起重新收紧。0.2.3 在 DSH **0.3.0-rc.1**（桌面版）通过子龙实机验收（2026-12-13）；0.2.2 在 0.2.2-rc.3 上通过真机验收，0.2.1 在 0.2.2-rc.1 上通过真机验收，0.2.0 的基线是 0.2.1-rc.5；0.2.1-rc.3 及更早版本不在支持范围。
 - tab 行展开态占输入框上方 24px（输入区比没有 tab 时高约 18px，24px 行高抵掉 6px 栈间距）；收起态 8px（净高约 2px），输入区回收约 16px。
 - hero（空会话）状态下栈行距是 8px，tab 行会按运行时读到的实际 `row-gap` 自适应，视觉上与 dock 态一致。
 - 若默认键位与其它插件的命令默认值冲突，插件会降级为「点击 tab 切换」并在控制台输出一次警告。
@@ -196,7 +197,7 @@ dsh-multiline-input/
 - [实施计划（2026-10-27）](docs/PLAN-2026-10-27.md)
 - [DSH 0.2.2-rc.3 兼容性核查](docs/COMPAT-2026-11-15-dsh-0.2.2-rc.3.md)
 - [DSH 0.2.2-rc.1 兼容性核查](docs/COMPAT-2026-11-05-dsh-0.2.2-rc.1.md)
-- 发版检查清单：[0.2.3](docs/RELEASE-CHECKLIST-0.2.3.md)、[0.2.2](docs/RELEASE-CHECKLIST-0.2.2.md)、[0.2.1](docs/RELEASE-CHECKLIST-0.2.1.md)、[0.2.0](docs/RELEASE-CHECKLIST-0.2.0.md)、[0.1.1](docs/RELEASE-CHECKLIST-0.1.1.md)、[0.1.0](docs/RELEASE-CHECKLIST-0.1.0.md)
+- 发版检查清单：[0.2.4](docs/RELEASE-CHECKLIST-0.2.4.md)、[0.2.3](docs/RELEASE-CHECKLIST-0.2.3.md)、[0.2.2](docs/RELEASE-CHECKLIST-0.2.2.md)、[0.2.1](docs/RELEASE-CHECKLIST-0.2.1.md)、[0.2.0](docs/RELEASE-CHECKLIST-0.2.0.md)、[0.1.1](docs/RELEASE-CHECKLIST-0.1.1.md)、[0.1.0](docs/RELEASE-CHECKLIST-0.1.0.md)
 - [路线图](ROADMAP.md)
 - [变更记录](CHANGELOG.md)
 
