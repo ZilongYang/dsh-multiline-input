@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.3 — 2026-12-13
+
+面向 DSH **0.3.0-rc.1** 的兼容版（**无功能代码变更**，仅放宽版本声明并同步文档）：
+
+- **DSH 0.3.0-rc.1 兼容**：子龙在本机 0.3.0-rc.1 桌面版实机验收通过。按 0.3.0 移除 / 改名的 API 清单逐条自查——`ctx.rewind`、rewind Remote、`sessionActivities`（已改名 `sessionPanelActivities`）、`ctx.sessionProjections` 的 `checkpoint` / `restore` / `hydrate` / `cachedSnapshot`、`sessionProjectionCache.cachedPredecessorTitle`、`evaluateState`——插件均未引用，无需迁移。
+- **安装门禁**：`engines.dsh` 与 `dsh.compatibility.dsh` 的上界由 `<0.3.0-0` 放宽到 `<0.4.0-0`（下界仍为 `>=0.2.1-rc.5`）；`dsh.compatibility.dshReleases` 补 `0.3.0-rc.1` = `compatible`。
+- **文档**：README 兼容表同步为「0.3.0-rc.1 已验证」，版本徽章与文档索引更新；ROADMAP 补 0.2.3 小节；新增 [发版清单](docs/RELEASE-CHECKLIST-0.2.3.md)。
+- 测试：`node --test` **40 条全绿**（本次无代码改动，用例数不变）。
+
 ## 0.2.2 — 2026-11-15
 
 面向 DSH **0.2.2-rc.3** 的兼容版，并补三项功能（0.2.1 → 0.2.2 交互兼容，无破坏性变更）：

@@ -54,6 +54,14 @@
 - [x] 子龙本机验收（DSH 0.2.2-rc.3 桌面版，2026-11-15「OK 了，可以发布了」）
 - [x] 发布：tag `v0.2.2`、npm publish、GitHub Release、官网同步（清单见 [docs/RELEASE-CHECKLIST-0.2.2.md](docs/RELEASE-CHECKLIST-0.2.2.md)）
 
+## 0.2.3（2026-12-13 待发布）
+
+- [x] **DSH 0.3.0-rc.1 兼容**：`engines.dsh` 与 `dsh.compatibility.dsh` 上界 `<0.3.0-0` → `<0.4.0-0`（下界仍为 `>=0.2.1-rc.5`）；`dsh.compatibility.dshReleases` 补 `0.3.0-rc.1` = compatible
+- [x] **0.3.0 移除 / 改名 API 自查**：`ctx.rewind`、`sessionActivities`、`sessionProjections` 的 `checkpoint` / `restore` / `hydrate` / `cachedSnapshot`、`cachedPredecessorTitle`、`evaluateState` 均无引用，无需迁移；**无功能代码变更**
+- [x] 测试 40 条全绿；文档（README / CHANGELOG / 发版清单）
+- [x] 子龙本机验收（DSH 0.3.0-rc.1 桌面版，2026-12-13 通过）
+- [ ] 发布：tag `v0.2.3`、npm publish、GitHub Release、官网同步（清单见 [docs/RELEASE-CHECKLIST-0.2.3.md](docs/RELEASE-CHECKLIST-0.2.3.md)）
+
 ## 后续候选
 
 - [x] ~~起始行数可配置（3–5 行）~~ → 0.2.2 以设备本地存储实现（Host `Config` 路线未采用：客户端侧没有读到行配置的公开入口）
@@ -65,6 +73,6 @@
 
 - 计划：[docs/PLAN-2026-11-15.md](docs/PLAN-2026-11-15.md)、[docs/PLAN-2026-11-05.md](docs/PLAN-2026-11-05.md)、[docs/PLAN-2026-10-27.md](docs/PLAN-2026-10-27.md)、[docs/PLAN-2026-10-30.md](docs/PLAN-2026-10-30.md)
 - 兼容性核查：[docs/COMPAT-2026-11-15-dsh-0.2.2-rc.3.md](docs/COMPAT-2026-11-15-dsh-0.2.2-rc.3.md)、[docs/COMPAT-2026-11-05-dsh-0.2.2-rc.1.md](docs/COMPAT-2026-11-05-dsh-0.2.2-rc.1.md)
-- 发版清单：[docs/RELEASE-CHECKLIST-0.2.2.md](docs/RELEASE-CHECKLIST-0.2.2.md)、[docs/RELEASE-CHECKLIST-0.2.1.md](docs/RELEASE-CHECKLIST-0.2.1.md)、[docs/RELEASE-CHECKLIST-0.2.0.md](docs/RELEASE-CHECKLIST-0.2.0.md)、[0.1.1](docs/RELEASE-CHECKLIST-0.1.1.md)、[0.1.0](docs/RELEASE-CHECKLIST-0.1.0.md)
+- 发版清单：[docs/RELEASE-CHECKLIST-0.2.3.md](docs/RELEASE-CHECKLIST-0.2.3.md)、[docs/RELEASE-CHECKLIST-0.2.2.md](docs/RELEASE-CHECKLIST-0.2.2.md)、[docs/RELEASE-CHECKLIST-0.2.1.md](docs/RELEASE-CHECKLIST-0.2.1.md)、[docs/RELEASE-CHECKLIST-0.2.0.md](docs/RELEASE-CHECKLIST-0.2.0.md)、[0.1.1](docs/RELEASE-CHECKLIST-0.1.1.md)、[0.1.0](docs/RELEASE-CHECKLIST-0.1.0.md)
 - npm：<https://www.npmjs.com/package/dsh-multiline-input>（latest = 0.2.2）
-- GitHub Release：<https://github.com/ZilongYang/dsh-multiline-input/releases/tag/v0.2.2>（上一版：<https://github.com/ZilongYang/dsh-multiline-input/releases/tag/v0.2.1>）
+- GitHub Release：<https://github.com/ZilongYang/dsh-multiline-input/releases/tag/v0.2.3>（上一版：<https://github.com/ZilongYang/dsh-multiline-input/releases/tag/v0.2.2>）
