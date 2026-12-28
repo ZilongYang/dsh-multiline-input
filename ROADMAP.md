@@ -71,6 +71,13 @@
 - [x] 测试 40 条全绿；文档（README / CHANGELOG / 发版清单）
 - [ ] 发布：tag `v0.2.4`、npm publish、GitHub Release、官网同步（清单见 [docs/RELEASE-CHECKLIST-0.2.4.md](docs/RELEASE-CHECKLIST-0.2.4.md)）
 
+## 0.2.5（2026-12-28 已提交，待发布）
+
+- [x] **DSH 0.4.0-rc.1 兼容验收**：子龙在 0.4.0-rc.1 桌面版实机验收通过——单行 / 多行切换、`Cmd/Ctrl+E`、历史召回、`Shift+Enter` 发送、设置里「多行输入」页
+- [x] `dsh.compatibility.dshReleases` 补 `0.4.0-rc.1` = compatible；已有条目不动；`engines.dsh` 保持 `>=0.2.1-rc.5 <1.0.0-0`
+- [x] **无功能代码变更**（仅 `package.json` 版本与兼容表 + 文档）；测试 40 条全绿
+- [ ] 发布：tag `v0.2.5`、npm publish、GitHub Release、官网同步（清单见 [docs/RELEASE-CHECKLIST-0.2.5.md](docs/RELEASE-CHECKLIST-0.2.5.md)）
+
 ## 后续候选
 
 - [x] ~~起始行数可配置（3–5 行）~~ → 0.2.2 以设备本地存储实现（Host `Config` 路线未采用：客户端侧没有读到行配置的公开入口）
@@ -82,6 +89,6 @@
 
 - 计划：[docs/PLAN-2026-11-15.md](docs/PLAN-2026-11-15.md)、[docs/PLAN-2026-11-05.md](docs/PLAN-2026-11-05.md)、[docs/PLAN-2026-10-27.md](docs/PLAN-2026-10-27.md)、[docs/PLAN-2026-10-30.md](docs/PLAN-2026-10-30.md)
 - 兼容性核查：[docs/COMPAT-2026-11-15-dsh-0.2.2-rc.3.md](docs/COMPAT-2026-11-15-dsh-0.2.2-rc.3.md)、[docs/COMPAT-2026-11-05-dsh-0.2.2-rc.1.md](docs/COMPAT-2026-11-05-dsh-0.2.2-rc.1.md)
-- 发版清单：[docs/RELEASE-CHECKLIST-0.2.4.md](docs/RELEASE-CHECKLIST-0.2.4.md)、[docs/RELEASE-CHECKLIST-0.2.3.md](docs/RELEASE-CHECKLIST-0.2.3.md)、[docs/RELEASE-CHECKLIST-0.2.2.md](docs/RELEASE-CHECKLIST-0.2.2.md)、[docs/RELEASE-CHECKLIST-0.2.1.md](docs/RELEASE-CHECKLIST-0.2.1.md)、[docs/RELEASE-CHECKLIST-0.2.0.md](docs/RELEASE-CHECKLIST-0.2.0.md)、[0.1.1](docs/RELEASE-CHECKLIST-0.1.1.md)、[0.1.0](docs/RELEASE-CHECKLIST-0.1.0.md)
+- 发版清单：[docs/RELEASE-CHECKLIST-0.2.5.md](docs/RELEASE-CHECKLIST-0.2.5.md)、[docs/RELEASE-CHECKLIST-0.2.4.md](docs/RELEASE-CHECKLIST-0.2.4.md)、[docs/RELEASE-CHECKLIST-0.2.3.md](docs/RELEASE-CHECKLIST-0.2.3.md)、[docs/RELEASE-CHECKLIST-0.2.2.md](docs/RELEASE-CHECKLIST-0.2.2.md)、[docs/RELEASE-CHECKLIST-0.2.1.md](docs/RELEASE-CHECKLIST-0.2.1.md)、[docs/RELEASE-CHECKLIST-0.2.0.md](docs/RELEASE-CHECKLIST-0.2.0.md)、[0.1.1](docs/RELEASE-CHECKLIST-0.1.1.md)、[0.1.0](docs/RELEASE-CHECKLIST-0.1.0.md)
 - npm：<https://www.npmjs.com/package/dsh-multiline-input>（latest = 0.2.2）
 - GitHub Release：<https://github.com/ZilongYang/dsh-multiline-input/releases/tag/v0.2.3>（上一版：<https://github.com/ZilongYang/dsh-multiline-input/releases/tag/v0.2.2>）

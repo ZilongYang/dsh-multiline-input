@@ -1,6 +1,6 @@
 {
   "name": "dsh-multiline-input",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "type": "module",
   "description": "Single/multi-line composer toggle for DeepSeek Harness: a collapsible hint tab, an editable Cmd/Ctrl+E shortcut, submitted-text history with arrow-key recall, a configurable 3–5 line floor, per-session mode memory, and Shift+Enter to send.",
   "license": "MIT",
@@ -64,7 +64,8 @@
         "0.2.2-rc.1": "compatible",
         "0.2.2-rc.2": "compatible",
         "0.2.2-rc.3": "compatible",
-        "0.3.0-rc.1": "compatible"
+        "0.3.0-rc.1": "compatible",
+        "0.4.0-rc.1": "compatible"
       }
     }
   },
